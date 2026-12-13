@@ -7,7 +7,7 @@ Store / display the logs.
 This class should be initialized just once.
 """
 class LoggerManager:
-    def __init__(self, log_dir: str, level: int) -> None:
+    def __init__(self, log_dir: str) -> None:
         self._log_dir = Path(log_dir)
         self._log_dir.mkdir(parents=True, exist_ok=True)
         self._loggers: dict[str, logging.Logger] = {}

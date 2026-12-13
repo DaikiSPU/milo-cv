@@ -5,6 +5,8 @@ import logging
 Send / store / display errors
 """
 class ErrorReporter:
+    def __init__(self):
+        pass
     """
     You can send an error to users, and store it.
     """

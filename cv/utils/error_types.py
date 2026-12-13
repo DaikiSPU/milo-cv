@@ -10,6 +10,7 @@ class ErrorCode(str, Enum):
 ErrorCode for camera
 """
 class CameraErrorCode(ErrorCode):
+    NONE="NONE"
     CONNECTION_FAILED = "CONNECTION_FAILED"
 
 @dataclass(frozen=True)
