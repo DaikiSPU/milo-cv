@@ -18,7 +18,7 @@ class ComputerVision:
 
         detector = ImageDetection(
             image_detection_logger,
-            "yolo26n.pt",
+            "models/yolo26n.pt",
             "cpu"
         )
 
@@ -27,9 +27,12 @@ class ComputerVision:
                 while True:
                     success, frame = camera.read()
                     if not success:
-                        camera_logger.report(CameraErrorCode.NONE, "camera read not succeed.")
+                        camera_logger.report(CameraErrorCode.NONE, "camera read not succeed or camera ended.")
                         break
-                    result = detector.detect(frame)
+                    if frame is None:
+                        camera_logger.report(CameraErrorCode.NONE, "camera frame none.")
+                        break
+                    result = detector.track(frame)
                     annotated_frame = detector.draw(result)
                     if camera.display(annotated_frame) == ord("q"):
                         break

@@ -7,16 +7,20 @@ from utils.error_types import ImageDectionErrorCode
 
 class ImageDetection:
     def __init__(
-            self, 
-            logger: Logger, 
-            model_path: str, 
-            device: str, 
-            conf: float = 0.25, 
-            imgsz: int = 640
+        self, 
+        logger: Logger, 
+        model_path: str, 
+        device: str,
+        conf: float = 0.25, 
+        iou: float = 0.7,
+        max_det:int = 300,
+        imgsz: int = 640
     ) -> None:
         self._logger = logger
         self._device = device
         self._conf = conf
+        self._iou = iou
+        self._max_det = max_det
         self._imgsz = imgsz
 
         try:
@@ -33,6 +37,22 @@ class ImageDetection:
             device=self._device, 
             conf=self._conf, 
             imgsz=self._imgsz,
+            verbose=False
+        )
+
+        return results[0]
+
+    def track(self, frame: np.ndarray, tracker_path: str="configs/botsort_milo.yaml") -> Results:
+        results = self._model.track(
+            source=frame,
+            device=self._device,
+            conf=self._conf,
+            imgsz=self._imgsz,
+            iou=self._iou,
+            max_det=self._max_det,
+            rect=False,
+            tracker=tracker_path,
+            persist=True,
             verbose=False
         )
 

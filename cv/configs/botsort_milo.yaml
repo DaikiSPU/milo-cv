@@ -1,0 +1,25 @@
+# MILO - BoT-SORT Optimized Configuration
+# Benchmark: 2026-12-08
+# Configuration: off_tuned
+# Ultralytics: 8.4.222
+
+tracker_type: botsort
+
+# Tracking thresholds
+track_high_thresh: 0.35
+track_low_thresh: 0.1
+new_track_thresh: 0.25
+
+# Tracking parameters
+track_buffer: 90
+match_thresh: 0.8
+fuse_score: True
+
+# Global Motion Compensation
+gmc_method: sparseOptFlow
+
+# Re-Identification
+proximity_thresh: 0.5
+appearance_thresh: 0.8
+with_reid: False
+model: auto
