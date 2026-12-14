@@ -3,7 +3,17 @@ __pycache__/
 *.pyc
 .venv/
 .env
+videos/
+logs/
 
+*.pt
+*.pth
+*.onnx
+*.engine
+*.tflite
+*.safetensors
+*.torchscript
+	
 # Keep
 !/.gitignore
 !/README.md

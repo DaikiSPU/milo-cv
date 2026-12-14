@@ -1,0 +1,43 @@
+import numpy as np
+from ultralytics import YOLO
+from ultralytics.engine.results import Results
+
+from utils.logger_manager import Logger
+from utils.error_types import ImageDectionErrorCode
+
+class ImageDetection:
+    def __init__(
+            self, 
+            logger: Logger, 
+            model_path: str, 
+            device: str, 
+            conf: float = 0.25, 
+            imgsz: int = 640
+    ) -> None:
+        self._logger = logger
+        self._device = device
+        self._conf = conf
+        self._imgsz = imgsz
+
+        try:
+            self._model = YOLO(model_path)
+        except:
+            self._logger.report(ImageDectionErrorCode.NONE, "Failed to load YOLO model.")
+            raise RuntimeError("Failed to load YOLO model.")
+
+        self._logger.report(ImageDectionErrorCode.NONE, f"YOLO model loaded: {model_path}")
+
+    def detect(self, frame: np.ndarray) -> Results:
+        results = self._model.predict(
+            source=frame, 
+            device=self._device, 
+            conf=self._conf, 
+            imgsz=self._imgsz,
+            verbose=False
+        )
+
+        return results[0]
+                       
+    def draw(self, result: Results) -> np.ndarray:
+        return result.plot()
+

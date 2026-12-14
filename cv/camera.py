@@ -1,12 +1,68 @@
 import cv2
 import platform
-import logging
+from utils.logger_manager import Logger
+from utils.error_types import CameraErrorCode
+import numpy as np
 
 class Camera:
-    def __init__(self, logger: logging.Logger):
-        if platform.system() == "Windows":
-            cap = cv2.VideoCapture(0, cv2.CAP_DSHOW)
-        else:
-            print("Error platform")
+    def __init__(self, source: int | str, logger: Logger):
+        self._source = source
+        self._logger = logger
+        self._cap: cv2.VideoCapture | None = None
+
+        self._open()
+
+    def display(self, frame: cv2.MatLike, window_name: str = "MILO Vision"):
+        cv2.imshow(window_name, frame)
+        return cv2.waitKey(1) & 0xFF
+
+ 
+    def _open(self) -> None:
+        backend = self._get_backend()
+        if backend is None:
+            self._logger.report(CameraErrorCode.CONNECTION_FAILED, "backend is none")
+            raise RuntimeError("backend is not specified.")
+        self._cap = cv2.VideoCapture(
+            self._source,
+            backend
+        )
+
+        if not self._cap.isOpened():
+            self._logger.report(CameraErrorCode.CONNECTION_FAILED ,"failed to open")
+            self.close()
+            raise RuntimeError("Failed to open a video source")
+
+        self._logger.report(CameraErrorCode.CONNECTION_FAILED, f"Source opened: {self._source}")
+
+    def read(self) -> tuple[bool, np.ndarray | None]:
+        if self._cap is None:
+            self._logger.report(CameraErrorCode.NONE, "cap is None")
+            return False, None
+        return self._cap.read()
+
+
+    def _get_backend(self) -> int | None:
+        backends = {
+            "Windows": cv2.CAP_DSHOW,
+            "Darwin": cv2.CAP_AVFOUNDATION,
+            "Linux": cv2.CAP_V4L2
+        }
+        return backends.get(
+            platform.system(),
+            None
+        )
+
+    def close(self) -> None:
+        if self._cap is not None:
+            self._cap.release()
+            self._cap = None
+            self._logger.report(CameraErrorCode.NONE, "Video source released.")
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        self.close()
+
 
     
