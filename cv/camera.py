@@ -15,7 +15,6 @@ class Camera:
     def display(self, frame: cv2.MatLike, window_name: str = "MILO Vision"):
         cv2.imshow(window_name, frame)
         return cv2.waitKey(1) & 0xFF
-
  
     def _open(self) -> None:
         backend = self._get_backend()

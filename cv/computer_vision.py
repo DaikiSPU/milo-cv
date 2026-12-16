@@ -17,9 +17,11 @@ class ComputerVision:
             raise RuntimeError("Logger not registed")
 
         detector = ImageDetection(
-            image_detection_logger,
-            "models/yolo26n.pt",
-            "cpu"
+            logger=detection_logger,
+            model_path="models/yolo26n_fp16_nmsfree.engine",
+            device=0,
+            conf=0.25,
+            imgsz=640
         )
 
         try:
