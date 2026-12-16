@@ -5,7 +5,9 @@ __pycache__/
 .env
 videos/
 logs/
+models/
 
+# AI model weights
 *.pt
 *.pth
 *.onnx
@@ -18,4 +20,6 @@ logs/
 !/.gitignore
 !/README.md
 !/cv/
+!/utils/
+!/requirements.txt
 
