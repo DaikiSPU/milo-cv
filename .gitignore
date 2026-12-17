@@ -6,6 +6,7 @@ __pycache__/
 logs/
 models/
 cv/outputs
+utils/
 
 # AI model weights
 *.pt
@@ -20,7 +21,6 @@ cv/outputs
 !/.gitignore
 !/README.md
 !/cv/
-!/utils/
 !/requirements.txt
 !/videos/
 
