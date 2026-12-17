@@ -12,7 +12,7 @@ class Camera:
 
         self._open()
 
-    def display(self, frame: cv2.MatLike, window_name: str = "MILO Vision"):
+    def display(self, fframe: np.ndarray, window_name: str = "MILO Vision"):
         cv2.imshow(window_name, frame)
         return cv2.waitKey(1) & 0xFF
 
@@ -50,7 +50,7 @@ class Camera:
         backends = {
             "Windows": cv2.CAP_DSHOW,
             "Darwin": cv2.CAP_AVFOUNDATION,
-            "Linux": cv2.CAP_V4L2
+            "Linux": cv2.CAP_ANY
         }
         return backends.get(
             platform.system(),
