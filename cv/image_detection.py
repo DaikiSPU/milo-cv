@@ -10,8 +10,8 @@ class ImageDetection:
         self, 
         logger: Logger, 
         model_path: str, 
-        device: str,
-        conf: float = 0.25, 
+        device: str | int,
+        conf: float = 0.1, 
         iou: float = 0.7,
         max_det:int = 300,
         imgsz: int = 640
@@ -42,7 +42,7 @@ class ImageDetection:
 
         return results[0]
 
-    def track(self, frame: np.ndarray, tracker_path: str="configs/botsort_milo.yaml") -> Results:
+    def track(self, frame: np.ndarray, tracker_path: str="cv/configs/botsort_milo.yaml") -> Results:
         results = self._model.track(
             source=frame,
             device=self._device,

@@ -3,9 +3,9 @@ __pycache__/
 *.pyc
 .venv/
 .env
-videos/
 logs/
 models/
+cv/outputs
 
 # AI model weights
 *.pt
@@ -22,4 +22,5 @@ models/
 !/cv/
 !/utils/
 !/requirements.txt
+!/videos/
 

@@ -1,8 +1,10 @@
 from utils.logger_manager import LoggerManager
-from camera import Camera
-from image_detection import ImageDetection
+from cv.camera import Camera
+from cv.image_detection import ImageDetection
 from utils.error_types import CameraErrorCode
+from pathlib import Path
 import cv2
+import platform
 
 class ComputerVision:
     def __init__(self):
@@ -16,16 +18,37 @@ class ComputerVision:
         if camera_logger is None or image_detection_logger is None:
             raise RuntimeError("Logger not registed")
 
-        detector = ImageDetection(
-            logger=detection_logger,
-            model_path="models/yolo26n_fp16_nmsfree.engine",
-            device=0,
-            conf=0.25,
-            imgsz=640
-        )
+        output_dir = Path("cv/outputs")
+        output_dir.mkdir(parents=True, exist_ok=True)
+        writer: cv2.VideoWriter | None = None
+        detector = None
+
+        if Path("/etc/nv_tegra_release").exists():
+            detector = ImageDetection(
+                logger=image_detection_logger,
+                model_path="models/yolo26n_fp16_nmsfree.engine",
+                device=0,
+                conf=0.25,
+                imgsz=640
+            )
+        elif platform.system() == "Darwin":
+            detector = ImageDetection(
+                logger=image_detection_logger,
+                model_path="models/yolo26n.pt",
+                device="mps",
+                conf=0.25,
+                imgsz=640
+            )
+
+        if detector is None:
+            raise RuntimeError("image detection is None.")
 
         try:
-            with Camera(source="videos/test.mp4", logger=camera_logger) as camera:
+            with Camera(source="cv/videos/test.mp4", logger=camera_logger) as camera:
+                fps = camera.get_fps()
+                if fps <= 0:
+                    fps = 30.0
+                    
                 while True:
                     success, frame = camera.read()
                     if not success:
@@ -36,10 +59,25 @@ class ComputerVision:
                         break
                     result = detector.track(frame)
                     annotated_frame = detector.draw(result)
-                    if camera.display(annotated_frame) == ord("q"):
-                        break
+
+                    if writer is None:
+                        height, width = annotated_frame.shape[:2]
+
+                        writer = cv2.VideoWriter(
+                            str(output_dir / "tracking.mp4"),
+                            cv2.VideoWriter_fourcc(*"mp4v"),
+                            fps,
+                            (width, height)
+                        )
+
+                        if not writer.isOpened():
+                            raise RuntimeError("Failed to open VideoWriter")
+
+                    writer.write(annotated_frame)
+
         finally:
-            cv2.destroyAllWindows()
+            if writer is not None:
+                writer.release()
 
 if __name__ == "__main__":
     cv = ComputerVision()

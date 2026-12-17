@@ -15,6 +15,12 @@ class Camera:
     def display(self, frame: cv2.MatLike, window_name: str = "MILO Vision"):
         cv2.imshow(window_name, frame)
         return cv2.waitKey(1) & 0xFF
+
+    def get_fps(self) -> float:
+        if self._cap is None:
+            return 0.0
+
+        return self._cap.get(cv2.CAP_PROP_FPS)
  
     def _open(self) -> None:
         backend = self._get_backend()
