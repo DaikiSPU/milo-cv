@@ -2,8 +2,8 @@ import numpy as np
 from ultralytics import YOLO
 from ultralytics.engine.results import Results
 
-from utils.logger_manager import Logger
-from utils.error_types import ImageDectionErrorCode
+from milo_log.logger_manager import Logger
+from cv.utils.error_code import ImageDetectionErrorCode
 
 class ImageDetection:
     def __init__(
@@ -26,10 +26,10 @@ class ImageDetection:
         try:
             self._model = YOLO(model_path)
         except:
-            self._logger.report(ImageDectionErrorCode.NONE, "Failed to load YOLO model.")
+            self._logger.report(ImageDetectionErrorCode.NONE, "Failed to load YOLO model.")
             raise RuntimeError("Failed to load YOLO model.")
 
-        self._logger.report(ImageDectionErrorCode.NONE, f"YOLO model loaded: {model_path}")
+        self._logger.report(ImageDetectionErrorCode.NONE, f"YOLO model loaded: {model_path}")
 
     def detect(self, frame: np.ndarray) -> Results:
         results = self._model.predict(

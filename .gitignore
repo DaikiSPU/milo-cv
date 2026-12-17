@@ -6,7 +6,6 @@ __pycache__/
 logs/
 models/
 cv/outputs
-utils/
 
 # AI model weights
 *.pt

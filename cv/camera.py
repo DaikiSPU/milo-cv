@@ -1,7 +1,7 @@
 import cv2
 import platform
-from utils.logger_manager import Logger
-from utils.error_types import CameraErrorCode
+from milo_log.logger_manager import Logger
+from cv.utils.error_code import CameraErrorCode
 import numpy as np
 
 class Camera:
@@ -12,7 +12,7 @@ class Camera:
 
         self._open()
 
-    def display(self, fframe: np.ndarray, window_name: str = "MILO Vision"):
+    def display(self, frame: np.ndarray, window_name: str = "MILO Vision"):
         cv2.imshow(window_name, frame)
         return cv2.waitKey(1) & 0xFF
 

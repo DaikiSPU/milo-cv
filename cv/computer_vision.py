@@ -1,14 +1,18 @@
-from utils.logger_manager import LoggerManager
-from cv.camera import Camera
-from cv.image_detection import ImageDetection
-from utils.error_types import CameraErrorCode
 from pathlib import Path
 import cv2
 import platform
 
+from milo_log.logger_manager import LoggerManager
+from cv.camera import Camera
+from cv.image_detection import ImageDetection
+from cv.utils.error_code import CameraErrorCode, ERROR_CONFIGS
+
 class ComputerVision:
     def __init__(self):
-        self.logger_manager = LoggerManager(log_dir="logs")
+        self.logger_manager = LoggerManager(
+            log_dir="logs",
+            error_configs=ERROR_CONFIGS
+        )
 
     def test(self):
         self.logger_manager.set_logger("Camera")
